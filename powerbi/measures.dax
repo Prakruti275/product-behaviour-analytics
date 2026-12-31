@@ -1,0 +1,26 @@
+// Create table
+Calendar = CALENDAR(MIN(Visits[day]),MAX(Visits[day]))
+// Calculated columns on Visits
+WeekStart = Visits[day]-WEEKDAY(Visits[day],2)+1
+Cohort = CALCULATE(MIN(Visits[WeekStart]),ALLEXCEPT(Visits,Visits[uid]))
+Age = INT((Visits[WeekStart]-Visits[Cohort])/7)
+// Calculated column on Actions
+Stage = SWITCH(Actions[action],"visit",1,"view",2,"cart",3,"checkout",4,"purchase",5)
+// Measures (one per line)
+Users = DISTINCTCOUNT(Visits[uid])
+Sessions = COUNTROWS(Visits)
+Gross = SUM(Visits[amount])
+Buyers = CALCULATE([Users],Visits[buyer]=1)
+Conversion = DIVIDE([Buyers],[Users])
+Frequency = DIVIDE([Sessions],[Users])
+Mean seconds = AVERAGE(Visits[seconds])
+DAU = VAR d=MAX('Calendar'[Date]) RETURN CALCULATE([Users],FILTER(ALL('Calendar'),'Calendar'[Date]=d))
+WAU = VAR d=MAX('Calendar'[Date]) RETURN CALCULATE([Users],FILTER(ALL('Calendar'),'Calendar'[Date]>d-7 && 'Calendar'[Date]<=d))
+MAU = VAR d=MAX('Calendar'[Date]) RETURN CALCULATE([Users],FILTER(ALL('Calendar'),'Calendar'[Date]>d-30 && 'Calendar'[Date]<=d))
+Stickiness = DIVIDE([DAU],[MAU])
+Reached = DISTINCTCOUNT(Actions[sid])
+Reach = DISTINCTCOUNT(Actions[uid])
+Adoption = DIVIDE([Reach],[Users])
+Drop = VAR i=SELECTEDVALUE(Actions[Stage]) VAR nxt=CALCULATE([Reached],REMOVEFILTERS(Actions[action],Actions[Stage]),Actions[Stage]=i+1) RETURN IF(i<5 && NOT ISBLANK(i),DIVIDE([Reached]-COALESCE(nxt,0),[Reached]))
+Cohort size = CALCULATE([Users],REMOVEFILTERS(Visits[Age]))
+Retained = VAR finish=SELECTEDVALUE(Visits[Cohort])+7*SELECTEDVALUE(Visits[Age])+6 RETURN IF(ISINSCOPE(Visits[Age]) && ISINSCOPE(Visits[Cohort]) && finish<=MAX('Calendar'[Date]),DIVIDE([Users],[Cohort size]))

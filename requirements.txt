@@ -1,0 +1,15 @@
+pandas<3
+numpy<2.3
+streamlit>=1.45,<1.55
+plotly>=6
+scipy
+statsmodels
+scikit-learn
+seaborn
+matplotlib
+openpyxl
+xlsxwriter
+nbformat
+nbclient
+ipykernel
+pytest

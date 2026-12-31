@@ -1,0 +1,6 @@
+*.csv -text
+*.sh text eol=lf
+*.pbix binary
+*.twbx binary
+*.xlsx binary
+*.db binary

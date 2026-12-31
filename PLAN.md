@@ -1,0 +1,1 @@
+1. Source and audit events. 2. Build SQLite and metric functions. 3. Test ten Streamlit views and exports. 4. Fit models and run notebook. 5. Build independent reporting and warehouse labs. 6. Verify and document.

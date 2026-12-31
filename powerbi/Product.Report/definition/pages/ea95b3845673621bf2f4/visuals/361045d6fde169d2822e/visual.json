@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "361045d6fde169d2822e",
+  "position": {
+    "x": 20,
+    "y": 10,
+    "width": 930,
+    "height": 62,
+    "z": 12820,
+    "tabOrder": 12820
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "05 Feature adoption    /    SIMULATED",
+                    "textStyle": {
+                      "fontSize": "21pt",
+                      "fontWeight": "bold",
+                      "color": "#12335B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+CREATE TABLE users(uid VARCHAR(40) PRIMARY KEY, source_name VARCHAR(30) NOT NULL);
+CREATE TABLE devices(did INTEGER PRIMARY KEY, device VARCHAR(40), platform VARCHAR(40));
+CREATE TABLE channels(cid INTEGER PRIMARY KEY, channel VARCHAR(40));
+CREATE TABLE sessions(sid VARCHAR(50) PRIMARY KEY, uid VARCHAR(40), did INTEGER, cid INTEGER, country VARCHAR(80), arm VARCHAR(20), ts TIMESTAMP, seconds INTEGER, segment VARCHAR(30), FOREIGN KEY(uid) REFERENCES users(uid), FOREIGN KEY(did) REFERENCES devices(did), FOREIGN KEY(cid) REFERENCES channels(cid));
+CREATE TABLE events(eid INTEGER PRIMARY KEY, sid VARCHAR(50), ts TIMESTAMP, action VARCHAR(30), FOREIGN KEY(sid) REFERENCES sessions(sid));
+CREATE TABLE conversions(eid INTEGER PRIMARY KEY, amount DECIMAL(14,2), FOREIGN KEY(eid) REFERENCES events(eid));
+CREATE INDEX timeline ON events(sid,ts);
+CREATE INDEX history_idx ON sessions(uid,ts);
+CREATE VIEW activity AS SELECT s.*,u.source_name,d.device,d.platform,c.channel,COALESCE(v.amount,0) AS amount FROM sessions s JOIN users u ON s.uid=u.uid JOIN devices d ON s.did=d.did JOIN channels c ON c.cid=s.cid LEFT JOIN (SELECT e.sid,SUM(k.amount) amount FROM events e JOIN conversions k ON k.eid=e.eid GROUP BY e.sid) v ON s.sid=v.sid;
+CREATE VIEW demo AS SELECT * FROM activity WHERE source_name='Simulation';
+CREATE VIEW orders_real AS SELECT * FROM activity WHERE source_name='UCI';

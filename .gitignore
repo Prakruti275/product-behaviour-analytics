@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.log
+*.zip
+Online Retail.xlsx
+*.tmp
+.ipynb_checkpoints/
+*.pyc
+
+.work/
+
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+*.pbix

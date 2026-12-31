@@ -1,0 +1,24 @@
+// Visits
+Active users = DISTINCTCOUNT(Visits[uid])
+Total sessions = COUNTROWS(Visits)
+Purchasers = CALCULATE([Active users],Visits[buyer]=1)+0
+Conversion rate = DIVIDE([Purchasers],[Active users])
+Session seconds = AVERAGE(Visits[seconds])
+Sessions per user = DIVIDE([Total sessions],[Active users])
+Simulated sales = SUM(Visits[amount])
+Cohort users = VAR offsetWeeks=SELECTEDVALUE(Visits[age],0) VAR _observationEnd=MAXX(ALL(Visits),Visits[day]) RETURN CALCULATE([Active users],REMOVEFILTERS(Visits[age]),KEEPFILTERS(Visits[cohort]<=_observationEnd-7*offsetWeeks-6))
+Return share = VAR offsetWeeks=SELECTEDVALUE(Visits[age],0) VAR _observationEnd=MAXX(ALL(Visits),Visits[day]) RETURN DIVIDE(CALCULATE([Active users],KEEPFILTERS(Visits[cohort]<=_observationEnd-7*offsetWeeks-6)),[Cohort users])
+Viewed product = DIVIDE(CALCULATE([Active users],Visits[depth]>=2)+0,[Active users])
+Added to cart = DIVIDE(CALCULATE([Active users],Visits[depth]>=3)+0,[Active users])
+Started checkout = DIVIDE(CALCULATE([Active users],Visits[depth]>=4)+0,[Active users])
+// Journey
+Stage visits = DISTINCTCOUNT(Journey[sid])
+Unique reach = DISTINCTCOUNT(Journey[uid])
+Feature adoption = DIVIDE([Unique reach],[Active users])
+Exit share = VAR idx = SELECTEDVALUE(Journey[step]) VAR following = CALCULATE([Stage visits],REMOVEFILTERS(Journey[stage]),Journey[step]=idx+1) RETURN IF(NOT ISBLANK(idx) && idx<5,DIVIDE([Stage visits]-COALESCE(following,0),[Stage visits]))
+// Orders
+Customers = DISTINCTCOUNT(Orders[customer])
+Invoice count = COUNTROWS(Orders)
+Gross sales = SUM(Orders[gross])
+Mean basket = AVERAGE(Orders[gross])
+Repeat buyers = DIVIDE(COUNTROWS(FILTER(VALUES(Orders[customer]),[Invoice count]>1))+0,[Customers])

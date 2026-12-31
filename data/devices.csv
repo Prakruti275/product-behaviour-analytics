@@ -1,0 +1,5 @@
+device,platform,did
+Unknown,Unknown,1
+Desktop,Windows,2
+Mobile,iOS,3
+Mobile,Android,4
